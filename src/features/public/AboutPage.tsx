@@ -1,8 +1,11 @@
 import { SectionHero } from '@/components/institutional/SectionHero'
 import { Timeline } from '@/components/institutional/Timeline'
-import { aboutBio, milestones, siteIdentity } from '@/data/site-content'
+import { aboutStory, milestones, siteIdentity } from '@/data/site-content'
+import { useAboutContent } from '@/hooks/useSiteContent'
+import { BookOpen, Download } from 'lucide-react'
 
 export function AboutPage() {
+  const aboutBio = useAboutContent()
   return (
     <>
       <SectionHero
@@ -81,6 +84,48 @@ export function AboutPage() {
               </p>
             </aside>
           </div>
+
+          <section className="mt-14 border-t border-gold/35 pt-10 sm:mt-16">
+            <h2 className="font-display text-center text-[clamp(1.35rem,2.5vw,1.75rem)] font-semibold text-forest">
+              A Life Still Becoming
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl text-center text-sm italic text-ink/70">
+              {aboutStory.bookTitle} — {aboutStory.bookSubtitle}
+            </p>
+            <div className="mx-auto mt-8 max-w-3xl space-y-4">
+              {aboutStory.paragraphs.map((p) => (
+                <p key={p.slice(0, 48)} className="font-serif-body text-[0.9375rem] leading-[1.75] text-ink/90">
+                  {p}
+                </p>
+              ))}
+            </div>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a
+                href={aboutStory.pdfUrl}
+                download="BECOMING-Autobiography.pdf"
+                className="btn-gloss-green inline-flex items-center justify-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-white"
+              >
+                <Download className="h-4 w-4 shrink-0" aria-hidden />
+                Download the autobiography (PDF)
+              </a>
+              <a
+                href={aboutStory.pdfUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-gold/50 bg-gradient-to-b from-[#faf6eb] to-cream px-6 py-2.5 text-sm font-semibold text-forest transition hover:border-gold"
+              >
+                <BookOpen className="h-4 w-4 shrink-0" aria-hidden />
+                Open the full book
+              </a>
+            </div>
+            <div className="mx-auto mt-8 max-w-4xl overflow-hidden rounded-2xl border-2 border-gold/45 bg-white shadow-[0_6px_24px_rgb(0_0_0/0.08)]">
+              <iframe
+                title="BECOMING — autobiography of Paramadhara Rishi Anandamitra"
+                src={aboutStory.pdfUrl}
+                className="h-[70vh] min-h-[28rem] w-full bg-ivory"
+              />
+            </div>
+          </section>
 
           <section className="mt-14 border-t border-gold/35 pt-10 sm:mt-16">
             <h2 className="font-display text-center text-[clamp(1.35rem,2.5vw,1.75rem)] font-semibold text-forest">

@@ -1,10 +1,13 @@
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
 import { PublicLayout } from '@/components/layout/PublicLayout'
 import { AuthProvider } from '@/contexts/AuthContext'
+import { AdminAboutPage } from '@/features/admin/AdminAboutPage'
+import { AdminContentPage } from '@/features/admin/AdminContentPage'
 import { AdminDashboardPage } from '@/features/admin/AdminDashboardPage'
-import { AdminEssaysPage } from '@/features/admin/AdminEssaysPage'
+import { AdminEnrolleesPage } from '@/features/admin/AdminEnrolleesPage'
 import { AdminInquiriesPage } from '@/features/admin/AdminInquiriesPage'
-import { AdminMembershipPage } from '@/features/admin/AdminMembershipPage'
+import { AdminLayout } from '@/features/admin/AdminLayout'
+import { AdminSettingsPage } from '@/features/admin/AdminSettingsPage'
 import { LoginPage } from '@/features/auth/LoginPage'
 import { RegisterPage } from '@/features/auth/RegisterPage'
 import { MemberDashboardPage } from '@/features/member/MemberDashboardPage'
@@ -51,39 +54,25 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="admin"
-              element={
-                <ProtectedRoute staffOnly>
-                  <AdminDashboardPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="admin/membership"
-              element={
-                <ProtectedRoute staffOnly>
-                  <AdminMembershipPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="admin/essays"
-              element={
-                <ProtectedRoute staffOnly>
-                  <AdminEssaysPage />
-                </ProtectedRoute>
-              }
-            />
-            <Route
-              path="admin/inquiries"
-              element={
-                <ProtectedRoute staffOnly>
-                  <AdminInquiriesPage />
-                </ProtectedRoute>
-              }
-            />
             <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+          <Route
+            path="admin"
+            element={
+              <ProtectedRoute staffOnly>
+                <AdminLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<AdminDashboardPage />} />
+            <Route path="about" element={<AdminAboutPage />} />
+            <Route path="essays" element={<AdminContentPage section="essays" />} />
+            <Route path="books" element={<AdminContentPage section="books" />} />
+            <Route path="philosophy" element={<AdminContentPage section="philosophy" />} />
+            <Route path="enrollees" element={<AdminEnrolleesPage />} />
+            <Route path="membership" element={<Navigate to="/admin/enrollees" replace />} />
+            <Route path="inquiries" element={<AdminInquiriesPage />} />
+            <Route path="settings" element={<AdminSettingsPage />} />
           </Route>
         </Routes>
         <Toaster position="top-center" richColors closeButton />

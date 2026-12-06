@@ -44,10 +44,22 @@ export const aboutBio = {
   },
 }
 
+export const aboutStory = {
+  bookTitle: 'BECOMING',
+  bookSubtitle: 'From a Forgotten Childhood to a Lifetime in Pursuit of Light',
+  pdfUrl: '/assets/books/becoming.pdf',
+  paragraphs: [
+    'I was born on September 16, 1964, in Salimbalan, Baungon, Bukidnon — the only boy and the second youngest of five children. My mother, Concepcion Dacut Orgat, became ill while we were still small. After she died, home was no longer one house. My sisters and I moved between relatives, farm work, and days when a meal was little more than corn grits. I learned to encourage myself, because encouragement was often hard to find.',
+    'School came between chores. I studied without money and carried lessons alongside household work, from the homes that took us in to Camp Phillips and the long road toward further study. Writing became a way to be heard. In 1986 and 1987 I worked in broadcasting in Butuan, including early television and DXGL-FM. In 1988 I went to Manila with very little — sometimes only bread in a day — and found shelter through people who did not have to help me. Those years also took me into research, magazines, and newspapers, and later back to the press of Cagayan de Oro and Mindanao.',
+    'In 2019 I was the one in the hospital bed. Severe bleeding placed my life in danger, and recovery unfolded across more than two years. I do not call that suffering a gift. It did return me to questions I had carried since childhood: what a life amounts to when ordinary days stop, and what we owe the people who depend on us. From that reflection came Transcendentalism-PH, the publication Ad Lucem, and the educational work of TMSI–LAPS, together with the community that became The Luminarian Philosophical Society.',
+    'The autobiography tells that path at full length: the boy beside his mother’s bed, the student who worked before class, the writer, the illness, and the institutions that followed. The title names a life still in motion. I have not arrived at a finished self. There is still work to do, still kindness to practice, and still light to seek.',
+  ],
+}
+
 export const milestones = [
   { year: '1964', label: 'Birth in Bukidnon' },
   { year: '1970s–1980s', label: 'Education amid hardship' },
-  { year: '2006–2009', label: 'Journalism & public life' },
+  { year: '1986–1988', label: 'Broadcasting & journalism' },
   { year: '2019', label: 'Spiritual awakening & recovery' },
   { year: '2020–Present', label: 'Institutions & TLPS expansion' },
   { year: 'Present', label: 'Ongoing mission of light' },

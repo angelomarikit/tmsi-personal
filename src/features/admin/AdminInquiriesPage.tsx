@@ -1,6 +1,6 @@
+import { AdminHeading } from '@/features/admin/admin-ui'
 import { getSupabaseClient } from '@/lib/supabase/client'
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 
 type Inquiry = {
   id: string
@@ -26,12 +26,14 @@ export function AdminInquiriesPage() {
   }, [])
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-      <Link to="/admin" className="text-sm text-forest underline">
-        ← Dashboard
-      </Link>
-      <h1 className="font-display mt-4 text-2xl font-semibold text-forest">Contact inquiries</h1>
+    <div>
+      <AdminHeading title="Messages" hint="Notes sent from the contact form." />
       <ul className="mt-6 space-y-4">
+        {rows.length === 0 ? (
+          <li className="rounded-xl border border-dashed border-gold/40 bg-white px-4 py-6 text-sm text-ink/70">
+            No messages yet.
+          </li>
+        ) : null}
         {rows.map((r) => (
           <li key={r.id} className="rounded-xl border border-gold/20 bg-white p-4 text-sm shadow-sm">
             <p className="font-semibold text-forest">

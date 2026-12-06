@@ -1,3 +1,4 @@
+import { EssayDownloadButton, EssayPreview } from '@/components/institutional/EssayDownload'
 import { SectionHero } from '@/components/institutional/SectionHero'
 import { usePublishedEssays } from '@/hooks/usePublishedEssays'
 import { Link, useParams } from 'react-router-dom'
@@ -26,11 +27,19 @@ export function EssayDetailPage() {
           {essay.category} ·{' '}
           {new Date(essay.publishedAt).toLocaleDateString('en-PH', { dateStyle: 'long' })}
         </p>
-        <p className="mt-6 text-base leading-relaxed text-ink/90">{essay.excerpt}</p>
-        <p className="mt-6 text-sm text-ink/70">
-          Full essay body will be managed from the admin portal. This preview uses seed content until
-          published in Supabase.
-        </p>
+        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-forest/70">Preview</p>
+        <p className="mt-2 whitespace-pre-wrap text-base leading-relaxed text-ink/90">{essay.excerpt}</p>
+        {essay.fileUrl ? (
+          <>
+            <EssayPreview url={essay.fileUrl} title={essay.title} />
+            <EssayDownloadButton
+              url={essay.fileUrl}
+              title={essay.title}
+              entryId={essay.id}
+              className="btn-gloss-green mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold text-white"
+            />
+          </>
+        ) : null}
         <Link to="/essays" className="mt-8 inline-block text-sm font-semibold text-forest underline">
           ← All essays
         </Link>

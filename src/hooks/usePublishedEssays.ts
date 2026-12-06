@@ -1,25 +1,26 @@
-import { essaysSeed, type EssaySeed } from '@/data/essays-seed'
-import { fetchPublishedEssays } from '@/lib/supabase/queries'
+import type { EssaySeed } from '@/data/essays-seed'
+import { fetchEntries, mediaUrl } from '@/lib/supabase/cms'
 import { useEffect, useState } from 'react'
 
 export function usePublishedEssays(): EssaySeed[] {
-  const [essays, setEssays] = useState<EssaySeed[]>(essaysSeed)
+  const [essays, setEssays] = useState<EssaySeed[]>([])
 
   useEffect(() => {
     let cancelled = false
-    void fetchPublishedEssays().then((remote) => {
-      if (!cancelled && remote && remote.length > 0) {
-        setEssays(
-          remote.map((r) => ({
-            slug: r.slug,
-            title: r.title,
-            excerpt: r.excerpt ?? '',
-            publishedAt: r.published_at ?? new Date().toISOString().slice(0, 10),
-            category: r.category ?? 'Personal Messages',
-            featured: r.featured ?? false,
-          })),
-        )
-      }
+    void fetchEntries('essays').then((managed) => {
+      if (cancelled) return
+      setEssays(
+        managed.map((row) => ({
+          id: row.id,
+          slug: row.slug || row.id,
+          title: row.title,
+          excerpt: row.description,
+          publishedAt: row.created_at.slice(0, 10),
+          category: row.content_categories?.name ?? 'General',
+          featured: row.featured,
+          fileUrl: mediaUrl(row.file_path) ?? undefined,
+        })),
+      )
     })
     return () => {
       cancelled = true

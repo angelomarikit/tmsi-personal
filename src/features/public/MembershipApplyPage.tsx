@@ -1,13 +1,15 @@
 import { DataPrivacyConsentModal } from '@/components/auth/DataPrivacyConsentModal'
 import { SectionHero } from '@/components/institutional/SectionHero'
 import { QrDonationPanel } from '@/components/institutional/QrDonationPanel'
+import { useAuth } from '@/contexts/AuthContext'
 import { membershipCategories } from '@/data/site-content'
 import { submitTlpsMembership } from '@/lib/supabase/tlps-membership-submit'
 import { supabaseConfigured } from '@/lib/supabase/client'
 import { SERVICE_UNAVAILABLE_MESSAGE, userFacingError } from '@/lib/user-facing-message'
 import { formatPhp } from '@/lib/utils'
 import { Send } from 'lucide-react'
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 
 const interestOptions = [
@@ -17,6 +19,8 @@ const interestOptions = [
 ]
 
 export function MembershipApplyPage() {
+  const { session, loading } = useAuth()
+  const navigate = useNavigate()
   const formRef = useRef<HTMLFormElement>(null)
   const [category, setCategory] = useState('advocate')
   const [privacyOpen, setPrivacyOpen] = useState(false)
@@ -24,6 +28,14 @@ export function MembershipApplyPage() {
   const [submittedRef, setSubmittedRef] = useState<string | null>(null)
 
   const fee = membershipCategories.find((c) => c.code === category)?.fee ?? 0
+
+  useEffect(() => {
+    if (!loading && !session) navigate('/login?next=/membership/apply', { replace: true })
+  }, [loading, session, navigate])
+
+  if (loading || !session) {
+    return <p className="px-4 py-16 text-center text-sm text-ink/70">Taking you to sign in…</p>
+  }
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()

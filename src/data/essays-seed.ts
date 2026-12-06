@@ -1,10 +1,12 @@
 export type EssaySeed = {
+  id?: string
   slug: string
   title: string
   excerpt: string
   publishedAt: string
   category: string
   featured?: boolean
+  fileUrl?: string
 }
 
 export const essayCategories = [

@@ -1,9 +1,18 @@
+import { EssayDownloadButton } from '@/components/institutional/EssayDownload'
 import { SectionHero } from '@/components/institutional/SectionHero'
-import { otherBooks, siteIdentity } from '@/data/site-content'
+import { siteIdentity } from '@/data/site-content'
+import { usePublishedSection, useSectionCategories } from '@/hooks/useSiteContent'
+import { mediaUrl } from '@/lib/supabase/cms'
+import { cn } from '@/lib/utils'
 import { BookOpen, Download, Play } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 export function BooksPage() {
+  const bookCategories = useSectionCategories('books')
+  const managedBooks = usePublishedSection('books') ?? []
+  const [categoryId, setCategoryId] = useState<string | null>(null)
+  const books = categoryId ? managedBooks.filter((book) => book.category_id === categoryId) : managedBooks
   return (
     <>
       <SectionHero
@@ -75,21 +84,78 @@ export function BooksPage() {
               </div>
             </article>
 
-            <aside className="rounded-2xl border-2 border-gold/45 bg-gradient-to-b from-[#f9f5eb] via-cream to-[#efe6d6] p-5 shadow-[0_4px_18px_rgb(0_0_0/0.08)] sm:p-6">
+            <aside className="rounded-2xl border-2 border-gold/45 bg-white p-5 shadow-[0_4px_18px_rgb(0_0_0/0.08)] sm:p-6">
               <h3 className="font-display border-b border-gold/35 pb-2 text-lg font-semibold text-forest">
-                Other Publications
+                Categories
               </h3>
-              <ul className="mt-4 divide-y divide-gold/25">
-                {otherBooks.map((b) => (
-                  <li key={b.title} className="py-4 first:pt-0 last:pb-0">
-                    <p className="text-sm font-semibold text-forest">{b.title}</p>
-                    <p className="mt-0.5 text-xs italic text-ink/75">{b.subtitle}</p>
-                    <p className="mt-2 text-[11px] font-medium text-ink/45">Download PDF (coming soon)</p>
+              <ul className="mt-3 space-y-1">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setCategoryId(null)}
+                    className={cn(
+                      'w-full rounded-md px-2 py-1.5 text-left text-sm',
+                      categoryId === null ? 'bg-forest/10 font-semibold text-forest' : 'text-ink/85 hover:bg-cream',
+                    )}
+                  >
+                    All books
+                  </button>
+                </li>
+                {bookCategories.map((category) => (
+                  <li key={category.id}>
+                    <button
+                      type="button"
+                      onClick={() => setCategoryId(category.id)}
+                      className={cn(
+                        'w-full rounded-md px-2 py-1.5 text-left text-sm',
+                        categoryId === category.id ? 'bg-forest/10 font-semibold text-forest' : 'text-ink/85 hover:bg-cream',
+                      )}
+                    >
+                      {category.name}
+                    </button>
+                    {category.description ? (
+                      <p className="px-2 pb-2 text-xs leading-relaxed text-ink/65">{category.description}</p>
+                    ) : null}
                   </li>
                 ))}
               </ul>
             </aside>
           </div>
+
+          <section className="mt-10">
+            <h2 className="font-display border-b border-gold/35 pb-2 text-lg font-semibold text-forest">Books</h2>
+            <ul className="mt-4 space-y-3">
+              {books.length === 0 ? (
+                <li className="rounded-xl border border-dashed border-gold/40 bg-white px-4 py-6 text-sm text-ink/65">
+                  Books will appear here after a category and a book are added.
+                </li>
+              ) : (
+                books.map((book) => {
+                  const fileUrl = mediaUrl(book.file_path)
+                  return (
+                    <li key={book.id} className="rounded-xl border-2 border-gold/30 bg-white p-4 shadow-sm">
+                      {book.content_categories?.name ? (
+                        <p className="text-xs font-medium uppercase tracking-wide text-forest/60">
+                          {book.content_categories.name}
+                        </p>
+                      ) : null}
+                      <p className="font-display text-lg font-semibold text-forest">{book.title}</p>
+                      <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-forest/70">Preview</p>
+                      <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-ink/85">{book.description}</p>
+                      {fileUrl ? (
+                        <EssayDownloadButton
+                          url={fileUrl}
+                          title={book.title}
+                          entryId={book.id}
+                          className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-forest underline"
+                        />
+                      ) : null}
+                    </li>
+                  )
+                })
+              )}
+            </ul>
+          </section>
 
           <div className="btn-gloss-green mt-10 rounded-xl border border-gold/40 px-6 py-5 text-center shadow-md sm:py-6">
             <p className="text-sm font-semibold text-white">More writings &amp; e-books</p>

@@ -1,7 +1,9 @@
 import { HomeSectionCard } from '@/components/institutional/HomeSectionCard'
 import { QuickLinkTile } from '@/components/institutional/QuickLinkTile'
-import { essaysSeed } from '@/data/essays-seed'
+import { EssayDownloadButton } from '@/components/institutional/EssayDownload'
+import { QrDonationPanel } from '@/components/institutional/QrDonationPanel'
 import { siteIdentity } from '@/data/site-content'
+import { usePublishedEssays } from '@/hooks/usePublishedEssays'
 import {
   BookMarked,
   BookOpen,
@@ -15,12 +17,16 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-const featuredEssay = essaysSeed.find((e) => e.featured) ?? essaysSeed[0]
-
 const quickLinks = [
   { to: '/essays', label: 'Latest Essays &', sublabel: 'Messages', icon: PenLine },
   { to: '/books', label: 'BECOMING', sublabel: 'My Autobiography', icon: BookOpen, iconClassName: 'text-gold' },
-  { to: '/library', label: 'Luminarian', sublabel: 'Digital Library', icon: Library },
+  {
+    to: siteIdentity.tmsiLibraryUrl,
+    label: 'Luminarian',
+    sublabel: 'Digital Library',
+    icon: Library,
+    external: true,
+  },
   { to: '/membership/apply', label: 'Join TLPS', sublabel: 'Apply Online', icon: Users },
   { to: '/login', label: 'Member Login', sublabel: '(TLPS)', icon: UserCircle },
   { to: '/support', label: 'Support the', sublabel: 'Mission', icon: Heart },
@@ -28,6 +34,9 @@ const quickLinks = [
 ] as const
 
 export function HomePage() {
+  const essays = usePublishedEssays()
+  const featuredEssay = essays.find((e) => e.featured) ?? essays[0]
+
   return (
     <div className="w-full">
       <section className="w-full border-b-2 border-gold bg-ivory leading-none">
@@ -65,38 +74,70 @@ export function HomePage() {
       <section className="w-full bg-ivory py-6 sm:py-8">
         <div className="grid w-full grid-cols-1 items-stretch gap-3 px-2 sm:grid-cols-3 sm:gap-4 sm:px-3 lg:gap-5 lg:px-4 xl:px-6">
           <HomeSectionCard title="Latest Essays & Reflections" icon={Flower2}>
-            <p className="text-xs text-ink/65">
-              Published:{' '}
-              {new Date(featuredEssay.publishedAt).toLocaleDateString('en-PH', { dateStyle: 'long' })}
-            </p>
+            {featuredEssay ? (
+              <p className="text-xs text-ink/65">
+                Published:{' '}
+                {new Date(featuredEssay.publishedAt).toLocaleDateString('en-PH', { dateStyle: 'long' })}
+              </p>
+            ) : (
+              <p className="text-xs text-ink/65">New essays will appear here.</p>
+            )}
             <img
-              src="/assets/hero/essay-thumb-mock.jpg"
-              alt=""
-              className="mt-2 h-36 w-full rounded border border-gold/25 object-cover"
+              src="/assets/hero/essay-open-book.jpg"
+              alt="An open book in warm light, with a quill and flowering plants"
+              width={1024}
+              height={341}
+              className="mt-2 h-auto w-full rounded border border-gold/25 object-contain"
             />
-            <h3 className="font-display mt-2 text-base font-semibold text-forest">{featuredEssay.title}</h3>
-            <p className="mt-1 line-clamp-3 text-sm text-ink/85">{featuredEssay.excerpt}</p>
-            <Link
-              to={`/essays/${featuredEssay.slug}`}
-              className="btn-gloss-green mt-auto inline-flex w-fit rounded-sm px-4 py-2 text-xs font-semibold text-white"
-            >
-              Read More &gt;
-            </Link>
+            {featuredEssay ? (
+              <>
+                <h3 className="font-display mt-2 text-base font-semibold text-forest">{featuredEssay.title}</h3>
+                <p className="mt-1 line-clamp-3 text-sm text-ink/85">{featuredEssay.excerpt}</p>
+                <div className="mt-auto flex flex-wrap gap-2 pt-3">
+                  <Link
+                    to={`/essays/${featuredEssay.slug}`}
+                    className="btn-gloss-green inline-flex w-fit rounded-sm px-4 py-2 text-xs font-semibold text-white"
+                  >
+                    Read preview &gt;
+                  </Link>
+                  {featuredEssay.fileUrl ? (
+                    <EssayDownloadButton
+                      url={featuredEssay.fileUrl}
+                      title={featuredEssay.title}
+                      entryId={featuredEssay.id}
+                      className="inline-flex items-center gap-1.5 rounded-sm border border-gold/40 px-4 py-2 text-xs font-semibold text-forest"
+                    />
+                  ) : null}
+                </div>
+              </>
+            ) : (
+              <div className="mt-3 flex flex-1 flex-col">
+                <p className="text-sm leading-relaxed text-ink/80">
+                  Short reflections on light, wisdom, and the awakening of consciousness.
+                </p>
+                <Link
+                  to="/essays"
+                  className="btn-gloss-green mt-4 inline-flex w-fit rounded-sm px-4 py-2 text-xs font-semibold text-white"
+                >
+                  My Essays &gt;
+                </Link>
+              </div>
+            )}
           </HomeSectionCard>
 
           <HomeSectionCard title="Featured Book" icon={Flower2}>
-            <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
-              <img
-                src="/assets/hero/becoming-cover-mock.jpg"
-                alt="BECOMING book cover"
-                className="h-40 w-auto max-w-[130px] object-contain shadow-md"
-              />
-              <div className="text-center sm:text-left">
-                <p className="font-display text-2xl font-bold text-forest">BECOMING</p>
-                <p className="mt-1 text-xs italic text-ink/80">
-                  From a Forgotten Childhood to a Lifetime in Pursuit of Light
-                </p>
-              </div>
+            <img
+              src="/assets/hero/becoming-forest.jpg"
+              alt="A child walking a sunlit forest path toward the light"
+              width={1024}
+              height={341}
+              className="h-auto w-full rounded border border-gold/25 object-contain"
+            />
+            <div className="mt-3 text-center sm:text-left">
+              <p className="font-display text-2xl font-bold text-forest">BECOMING</p>
+              <p className="mt-1 text-xs italic text-ink/80">
+                From a Forgotten Childhood to a Lifetime in Pursuit of Light
+              </p>
             </div>
             <a
               href="/assets/books/becoming.pdf"
@@ -110,16 +151,9 @@ export function HomePage() {
 
           <HomeSectionCard title="Support the Mission of Light" icon={Heart}>
             <p className="text-center text-sm font-medium text-forest">Help Keep Wisdom Free for Everyone</p>
-            <img
-              src="/assets/payment/metrobank-qr.jpg"
-              alt="Metrobank InstaPay QR"
-              className="mx-auto mt-3 max-h-40 w-auto"
-            />
-            <p className="mt-2 text-center text-xs text-ink/80">
-              Raul Cardona — Metrobank account ending in 2357
-              <br />
-              Donate via Metrobank InstaPay / QR Ph
-            </p>
+            <div className="mt-3">
+              <QrDonationPanel compact />
+            </div>
           </HomeSectionCard>
         </div>
       </section>

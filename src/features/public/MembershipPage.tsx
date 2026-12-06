@@ -1,4 +1,5 @@
 import { SectionHero } from '@/components/institutional/SectionHero'
+import { useAuth } from '@/contexts/AuthContext'
 import { membershipCategories, siteIdentity } from '@/data/site-content'
 import { formatPhp } from '@/lib/utils'
 import { CheckCircle2, FileDown } from 'lucide-react'
@@ -21,6 +22,9 @@ const steps = [
 ]
 
 export function MembershipPage() {
+  const { session, loading } = useAuth()
+  const applyTo = !loading && session ? '/membership/apply' : '/login?next=/membership/apply'
+
   return (
     <>
       <SectionHero
@@ -55,7 +59,7 @@ export function MembershipPage() {
               ))}
             </ul>
             <Link
-              to="/membership/apply"
+              to={applyTo}
               className="btn-gloss-green mt-6 flex w-full justify-center rounded-full py-3 text-sm font-semibold text-white"
             >
               Apply for TLPS Membership Now →

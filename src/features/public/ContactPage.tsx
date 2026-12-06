@@ -40,31 +40,31 @@ export function ContactPage() {
   return (
     <>
       <SectionHero title="Contact Me" subtitle={siteIdentity.heroQuoteSub} />
-      <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6">
-        <div className="grid gap-8 lg:grid-cols-3">
-          <aside className="rounded-xl border border-gold/25 bg-white p-5 shadow-sm">
-            <h2 className="font-display text-lg font-semibold text-forest">Contact information</h2>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li className="flex gap-2">
-                <Mail className="h-4 w-4 shrink-0 text-forest" aria-hidden />
-                <a href={`mailto:${siteIdentity.emailPrimary}`} className="underline">
-                  {siteIdentity.emailPrimary}
-                </a>
-              </li>
-              <li className="flex gap-2">
-                <Phone className="h-4 w-4 shrink-0 text-forest" aria-hidden />
-                <span>{siteIdentity.phones.join(' | ')}</span>
-              </li>
-              <li className="flex gap-2">
-                <MapPin className="h-4 w-4 shrink-0 text-forest" aria-hidden />
-                <span>{siteIdentity.city}</span>
-              </li>
-            </ul>
-          </aside>
+      <div className="mx-auto max-w-[1100px] px-4 py-12 sm:px-8 sm:py-16">
+        <aside className="rounded-2xl border border-gold/25 bg-white p-6 shadow-sm sm:p-8">
+          <h2 className="font-display text-lg font-semibold text-forest">Contact information</h2>
+          <ul className="mt-5 grid gap-4 text-sm sm:grid-cols-3 sm:gap-6">
+            <li className="flex gap-3">
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-forest" aria-hidden />
+              <a href={`mailto:${siteIdentity.emailPrimary}`} className="underline">
+                {siteIdentity.emailPrimary}
+              </a>
+            </li>
+            <li className="flex gap-3">
+              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-forest" aria-hidden />
+              <span>{siteIdentity.phones.join(' | ')}</span>
+            </li>
+            <li className="flex gap-3">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-forest" aria-hidden />
+              <span>{siteIdentity.city}</span>
+            </li>
+          </ul>
+        </aside>
 
-          <div className="rounded-xl border border-gold/30 bg-cream/30 p-6 shadow-sm">
+        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(260px,0.8fr)]">
+          <div className="rounded-2xl border border-gold/30 bg-cream/30 p-6 shadow-sm sm:p-8">
             <h2 className="font-display text-lg font-semibold text-forest">Send me a message</h2>
-            <form className="mt-4 space-y-3" onSubmit={onSubmit}>
+            <form className="mt-6 space-y-5" onSubmit={onSubmit}>
               <input type="text" name="website" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
               <Field label="Full name *" name="fullName" required />
               <Field label="Email *" name="email" type="email" required />
@@ -74,7 +74,7 @@ export function ContactPage() {
                 <select
                   name="subject"
                   required
-                  className="mt-1 w-full rounded-lg border border-gold/30 bg-white px-3 py-2 text-sm"
+                  className="mt-2 w-full rounded-lg border border-gold/30 bg-white px-4 py-3 text-base"
                 >
                   <option value="">Select subject</option>
                   {contactSubjects.map((s) => (
@@ -89,8 +89,8 @@ export function ContactPage() {
                 <textarea
                   name="message"
                   required
-                  rows={5}
-                  className="mt-1 w-full rounded-lg border border-gold/30 bg-white px-3 py-2 text-sm"
+                  rows={6}
+                  className="mt-2 w-full rounded-lg border border-gold/30 bg-white px-4 py-3 text-base"
                   placeholder="Type your message here…"
                 />
               </fieldset>
@@ -105,9 +105,9 @@ export function ContactPage() {
             </form>
           </div>
 
-          <aside className="rounded-xl border border-gold/25 bg-white p-5 shadow-sm">
+          <aside className="rounded-2xl border border-gold/25 bg-white p-6 shadow-sm sm:p-8">
             <h2 className="font-display text-lg font-semibold text-forest">For inquiries about</h2>
-            <ul className="mt-3 list-inside list-disc text-sm text-ink/85">
+            <ul className="mt-5 list-inside list-disc space-y-2 text-sm leading-relaxed text-ink/85">
               {contactSubjects.map((s) => (
                 <li key={s}>{s}</li>
               ))}
@@ -137,7 +137,7 @@ function Field({
         name={name}
         type={type}
         required={required}
-        className="mt-1 w-full rounded-lg border border-gold/30 bg-white px-3 py-2 text-sm"
+        className="mt-2 w-full rounded-lg border border-gold/30 bg-white px-4 py-3 text-base"
       />
     </fieldset>
   )

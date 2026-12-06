@@ -1,3 +1,4 @@
+import { siteIdentity } from '@/data/site-content'
 import type { LucideIcon } from 'lucide-react'
 import {
   BookMarked,
@@ -17,6 +18,7 @@ export type NavItem = {
   to: string
   icon: LucideIcon
   match?: (pathname: string) => boolean
+  external?: boolean
 }
 
 export const mainNavItems: NavItem[] = [
@@ -25,7 +27,12 @@ export const mainNavItems: NavItem[] = [
   { label: 'My Essays', to: '/essays', icon: ScrollText },
   { label: 'My Books', to: '/books', icon: BookOpen },
   { label: 'Luminarian Philosophy', to: '/philosophy', icon: Sun },
-  { label: 'Free Digital Library', to: '/library', icon: Library },
+  {
+    label: 'Free Digital Library',
+    to: siteIdentity.tmsiLibraryUrl,
+    icon: Library,
+    external: true,
+  },
   {
     label: 'TLPS Membership',
     to: '/membership',
@@ -34,5 +41,5 @@ export const mainNavItems: NavItem[] = [
   },
   { label: 'Support My Mission', to: '/support', icon: Heart },
   { label: 'Contact', to: '/contact', icon: Mail },
-  { label: 'Member Login', to: '/login', icon: BookMarked },
+  { label: 'Login', to: '/login', icon: BookMarked, match: (p) => p === '/login' || p === '/register' },
 ]
