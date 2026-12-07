@@ -39,13 +39,13 @@ export function HomePage() {
 
   return (
     <div className="w-full">
-      <section className="w-full overflow-x-auto border-b-2 border-gold bg-ivory leading-none">
+      <section className="w-full overflow-hidden border-b-2 border-gold bg-ivory leading-none">
         <img
           src="/assets/hero/home-hero-band.jpg"
           alt={`${siteIdentity.shortName} — ${siteIdentity.heroQuote}`}
-          className="mx-auto block h-[725px] w-[2170px] max-w-none object-fill"
-          width={2170}
-          height={725}
+          className="block h-auto w-full max-w-full object-contain object-center"
+          width={1024}
+          height={342}
           decoding="async"
           fetchPriority="high"
         />
