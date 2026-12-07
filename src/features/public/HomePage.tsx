@@ -40,22 +40,15 @@ export function HomePage() {
   return (
     <div className="w-full">
       <section className="w-full border-b-2 border-gold bg-ivory leading-none">
-        <picture className="block w-full">
-          <source
-            type="image/jpeg"
-            srcSet="/assets/hero/home-hero-band-1024.jpg 1024w, /assets/hero/home-hero-band-1536.jpg 1536w, /assets/hero/home-hero-band-1920.jpg 1920w"
-            sizes="100vw"
-          />
-          <img
-            src="/assets/hero/home-hero-band-1920.jpg"
-            alt={`${siteIdentity.shortName} — ${siteIdentity.heroQuote}`}
-            className="block aspect-[1024/341] h-auto w-full object-contain object-center"
-            width={1920}
-            height={640}
-            decoding="async"
-            fetchPriority="high"
-          />
-        </picture>
+        <img
+          src="/assets/hero/home-hero-band.jpg"
+          alt={`${siteIdentity.shortName} — ${siteIdentity.heroQuote}`}
+          className="block h-auto w-full max-w-none object-contain object-center"
+          width={1024}
+          height={342}
+          decoding="async"
+          fetchPriority="high"
+        />
         <div className="sr-only">
           <p>{siteIdentity.heroQuote}</p>
           <p>{siteIdentity.heroQuoteSub}</p>
