@@ -1,5 +1,6 @@
 import { EssayDownloadButton } from '@/components/institutional/EssayDownload'
 import { SectionHero } from '@/components/institutional/SectionHero'
+import { Users } from 'lucide-react'
 
 const pillars = [
   { name: 'Light', text: 'Clarity of thought and an inward turn toward understanding.' },
@@ -18,6 +19,7 @@ const levels = [
 ]
 
 const pdfUrl = '/assets/books/luminarian-order.pdf'
+const groupUrl = 'https://web.facebook.com/share/g/1JMbtS1ffE/'
 
 export function LuminarianOrderPage() {
   return (
@@ -61,11 +63,22 @@ export function LuminarianOrderPage() {
             </p>
           </div>
 
-          <EssayDownloadButton
-            url={pdfUrl}
-            title="The Luminarian Order of Divine Light"
-            className="btn-gloss-green mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
-          />
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <EssayDownloadButton
+              url={pdfUrl}
+              title="The Luminarian Order of Divine Light"
+              className="btn-gloss-green inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
+            />
+            <a
+              href={groupUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-forest px-6 py-3 text-sm font-semibold text-forest hover:bg-forest/5"
+            >
+              <Users className="h-4 w-4 shrink-0" aria-hidden />
+              Join our group
+            </a>
+          </div>
         </article>
 
         <section className="mt-10">
