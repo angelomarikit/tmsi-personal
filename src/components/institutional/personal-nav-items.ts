@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react'
 import {
   BookMarked,
   BookOpen,
+  Compass,
   Heart,
   Home,
   Library,
@@ -27,6 +28,7 @@ export const mainNavItems: NavItem[] = [
   { label: 'My Essays', to: '/essays', icon: ScrollText },
   { label: 'My Books', to: '/books', icon: BookOpen },
   { label: 'Luminarian Philosophy', to: '/philosophy', icon: Sun },
+  { label: 'Luminarian Order', to: '/luminarian-order', icon: Compass },
   {
     label: 'Free Digital Library',
     to: siteIdentity.tmsiLibraryUrl,

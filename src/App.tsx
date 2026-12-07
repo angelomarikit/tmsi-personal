@@ -19,6 +19,7 @@ import { EssayDetailPage } from '@/features/public/EssayDetailPage'
 import { EssaysPage } from '@/features/public/EssaysPage'
 import { HomePage } from '@/features/public/HomePage'
 import { LibraryPage } from '@/features/public/LibraryPage'
+import { LuminarianOrderPage } from '@/features/public/LuminarianOrderPage'
 import { MembershipApplyPage } from '@/features/public/MembershipApplyPage'
 import { MembershipPage } from '@/features/public/MembershipPage'
 import { PhilosophyPage } from '@/features/public/PhilosophyPage'
@@ -39,6 +40,7 @@ export default function App() {
             <Route path="books" element={<BooksPage />} />
             <Route path="books/intro" element={<BookIntroPage />} />
             <Route path="philosophy" element={<PhilosophyPage />} />
+            <Route path="luminarian-order" element={<LuminarianOrderPage />} />
             <Route path="library" element={<LibraryPage />} />
             <Route path="membership" element={<MembershipPage />} />
             <Route path="membership/apply" element={<MembershipApplyPage />} />
