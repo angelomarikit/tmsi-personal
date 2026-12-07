@@ -29,7 +29,7 @@ export function userFacingError(err: unknown): string {
     message.includes('row-level') ||
     message.includes('not authorized')
   ) {
-    return 'This change was blocked. Reload the page and try again.'
+    return 'This could not be saved yet. Apply the latest database update in the membership project, then try again.'
   }
   if (message.includes('duplicate') || message.includes('unique') || message.includes('23505')) {
     return 'That name is already used. Please choose another.'

@@ -68,62 +68,61 @@ export async function submitTlpsMembership(payload: TlpsMembershipPayload) {
   }
 
   const reference = refCode()
-  const { data: row, error: insertErr } = await supabase
-    .from('tlps_membership_applications')
-    .insert({
-      applicant_id: userId,
-      category_code: payload.categoryCode,
-      status: 'submitted',
-      reference_code: reference,
-      fee_amount: fee,
-      full_name: payload.fullName.trim(),
-      preferred_name: payload.preferredName.trim() || null,
-      application_date: payload.applicationDate || null,
-      email: payload.email.trim(),
-      mobile: payload.mobile.trim(),
-      city_province_country: payload.cityProvinceCountry.trim(),
-      occupation: payload.occupation.trim() || null,
-      referral_source: payload.referral.trim() || null,
-      interests: payload.interests,
-      statement_of_purpose: payload.statement.trim() || null,
-      date_of_birth: payload.dateOfBirth || null,
-      gender: payload.gender || null,
-      address: payload.address.trim(),
-      education: payload.education.trim() || null,
-      submitted_at: new Date().toISOString(),
-    })
-    .select('id')
-    .single()
+  const appId = crypto.randomUUID()
+  const prefix = appId
 
-  if (insertErr || !row) throw new Error(insertErr?.message ?? 'Could not save application')
-
-  const appId = row.id as string
-  const prefix = `${appId}`
+  let idPhotoPath: string | null = null
+  let signaturePath: string | null = null
+  let receiptPath: string | null = null
 
   if (payload.idPhoto?.size) {
     const ext = payload.idPhoto.name.split('.').pop() ?? 'jpg'
-    const path = `${prefix}/id-photo.${ext}`
-    await uploadMembershipFile(path, payload.idPhoto)
-    await supabase.from('tlps_membership_applications').update({ id_photo_path: path }).eq('id', appId)
+    idPhotoPath = `${prefix}/id-photo.${ext}`
+    await uploadMembershipFile(idPhotoPath, payload.idPhoto)
   }
 
   if (payload.signature?.size) {
     const ext = payload.signature.name.split('.').pop() ?? 'png'
-    const path = `${prefix}/signature.${ext}`
-    await uploadMembershipFile(path, payload.signature)
-    await supabase.from('tlps_membership_applications').update({ signature_path: path }).eq('id', appId)
+    signaturePath = `${prefix}/signature.${ext}`
+    await uploadMembershipFile(signaturePath, payload.signature)
   }
 
   if (fee > 0 && payload.paymentReceipt) {
     const ext = payload.paymentReceipt.name.split('.').pop() ?? 'jpg'
-    const path = `receipts/${prefix}/receipt.${ext}`
-    await uploadMembershipFile(path, payload.paymentReceipt, 'payment-receipts')
-    await supabase.from('tlps_membership_applications').update({
-      payment_reference: payload.paymentReference?.trim(),
-      payment_date: payload.paymentDate || null,
-      payment_receipt_path: path,
-    }).eq('id', appId)
+    receiptPath = `receipts/${prefix}/receipt.${ext}`
+    await uploadMembershipFile(receiptPath, payload.paymentReceipt, 'payment-receipts')
   }
+
+  const { error: insertErr } = await supabase.from('tlps_membership_applications').insert({
+    id: appId,
+    applicant_id: userId,
+    category_code: payload.categoryCode,
+    status: 'submitted',
+    reference_code: reference,
+    fee_amount: fee,
+    full_name: payload.fullName.trim(),
+    preferred_name: payload.preferredName.trim() || null,
+    application_date: payload.applicationDate || null,
+    email: payload.email.trim(),
+    mobile: payload.mobile.trim(),
+    city_province_country: payload.cityProvinceCountry.trim(),
+    occupation: payload.occupation.trim() || null,
+    referral_source: payload.referral.trim() || null,
+    interests: payload.interests,
+    statement_of_purpose: payload.statement.trim() || null,
+    date_of_birth: payload.dateOfBirth || null,
+    gender: payload.gender || null,
+    address: payload.address.trim(),
+    education: payload.education.trim() || null,
+    id_photo_path: idPhotoPath,
+    signature_path: signaturePath,
+    payment_reference: fee > 0 ? payload.paymentReference?.trim() || null : null,
+    payment_date: fee > 0 ? payload.paymentDate || null : null,
+    payment_receipt_path: receiptPath,
+    submitted_at: new Date().toISOString(),
+  })
+
+  if (insertErr) throw new Error(insertErr.message)
 
   return { referenceCode: reference, applicationId: appId }
 }

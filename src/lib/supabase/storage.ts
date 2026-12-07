@@ -4,7 +4,7 @@ export async function uploadMembershipFile(path: string, file: File, bucket = 'm
   const supabase = getSupabaseClient()
   if (!supabase) throw new Error('Supabase is not configured')
   const { error } = await supabase.storage.from(bucket).upload(path, file, {
-    upsert: true,
+    upsert: false,
     contentType: file.type || undefined,
   })
   if (error) throw new Error(error.message)
