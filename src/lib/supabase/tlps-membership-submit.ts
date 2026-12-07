@@ -69,6 +69,7 @@ export async function submitTlpsMembership(payload: TlpsMembershipPayload) {
 
   const reference = refCode()
   const appId = crypto.randomUUID()
+  const autoApproved = payload.categoryCode === 'advocate'
   const prefix = appId
 
   let idPhotoPath: string | null = null
@@ -97,7 +98,7 @@ export async function submitTlpsMembership(payload: TlpsMembershipPayload) {
     id: appId,
     applicant_id: userId,
     category_code: payload.categoryCode,
-    status: 'submitted',
+    status: autoApproved ? 'approved' : 'submitted',
     reference_code: reference,
     fee_amount: fee,
     full_name: payload.fullName.trim(),
@@ -120,9 +121,10 @@ export async function submitTlpsMembership(payload: TlpsMembershipPayload) {
     payment_date: fee > 0 ? payload.paymentDate || null : null,
     payment_receipt_path: receiptPath,
     submitted_at: new Date().toISOString(),
+    reviewed_at: autoApproved ? new Date().toISOString() : null,
   })
 
   if (insertErr) throw new Error(insertErr.message)
 
-  return { referenceCode: reference, applicationId: appId }
+  return { referenceCode: reference, applicationId: appId, status: autoApproved ? 'approved' as const : 'submitted' as const }
 }

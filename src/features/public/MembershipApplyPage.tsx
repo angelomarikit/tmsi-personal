@@ -25,7 +25,7 @@ export function MembershipApplyPage() {
   const [category, setCategory] = useState('advocate')
   const [privacyOpen, setPrivacyOpen] = useState(false)
   const [busy, setBusy] = useState(false)
-  const [submittedRef, setSubmittedRef] = useState<string | null>(null)
+  const [submitted, setSubmitted] = useState<{ reference: string; status: 'approved' | 'submitted' } | null>(null)
 
   const fee = membershipCategories.find((c) => c.code === category)?.fee ?? 0
 
@@ -83,9 +83,11 @@ export function MembershipApplyPage() {
         signature: signature instanceof File && signature.size ? signature : undefined,
         paymentReceipt: receipt instanceof File && receipt.size ? receipt : undefined,
       })
-      setSubmittedRef(result.referenceCode)
+      setSubmitted({ reference: result.referenceCode, status: result.status })
       setPrivacyOpen(false)
-      toast.success('Application submitted', { description: `Reference: ${result.referenceCode}` })
+      toast.success(result.status === 'approved' ? 'Advocate membership approved' : 'Application submitted', {
+        description: `Reference: ${result.referenceCode}`,
+      })
       form.reset()
     } catch (err) {
       toast.error(userFacingError(err))
@@ -94,14 +96,18 @@ export function MembershipApplyPage() {
     }
   }
 
-  if (submittedRef) {
+  if (submitted) {
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center">
-        <h1 className="font-display text-2xl font-semibold text-forest">Application received</h1>
+        <h1 className="font-display text-2xl font-semibold text-forest">
+          {submitted.status === 'approved' ? 'Membership approved' : 'Application received'}
+        </h1>
         <p className="mt-4 text-sm text-ink/85">Your reference code is:</p>
-        <p className="mt-2 font-mono text-lg font-semibold text-forest">{submittedRef}</p>
+        <p className="mt-2 font-mono text-lg font-semibold text-forest">{submitted.reference}</p>
         <p className="mt-4 text-sm text-ink/75">
-          We will verify your application and email you when your membership is approved.
+          {submitted.status === 'approved'
+            ? 'Advocate membership has no fee, so it is approved now.'
+            : 'This membership has a ₱2,500 fee. An administrator will approve it after the payment is checked.'}
         </p>
       </div>
     )

@@ -13,6 +13,7 @@ type AppRow = {
   category_code: string
   status: string
   fee_amount: number | null
+  payment_reference: string | null
   submitted_at: string | null
 }
 
@@ -31,7 +32,7 @@ export function AdminEnrolleesPage() {
     if (!supabase) return
     const { data, error } = await supabase
       .from('tlps_membership_applications')
-      .select('id, reference_code, full_name, email, category_code, status, fee_amount, submitted_at')
+      .select('id, reference_code, full_name, email, category_code, status, fee_amount, payment_reference, submitted_at')
       .order('submitted_at', { ascending: false })
     if (error) {
       toast.error(userFacingError(error))
@@ -66,7 +67,7 @@ export function AdminEnrolleesPage() {
     <div>
       <AdminHeading
         title="Enrollees"
-        hint="Review each application and approve it or leave it unapproved. This list is only for administrators."
+        hint="Advocate membership is approved automatically because it is free. Memberships with a ₱2,500 fee stay under Waiting until you approve them."
       />
       <div className="mt-5 flex flex-wrap gap-2">
         {(
@@ -120,7 +121,12 @@ export function AdminEnrolleesPage() {
                   <td className="px-4 py-3">
                     {membershipCategories.find((c) => c.code === row.category_code)?.title ?? row.category_code}
                   </td>
-                  <td className="px-4 py-3">{money.format(Number(row.fee_amount ?? 0))}</td>
+                  <td className="px-4 py-3">
+                    <div>{money.format(Number(row.fee_amount ?? 0))}</div>
+                    {row.payment_reference ? (
+                      <div className="text-xs text-ink/55">Ref {row.payment_reference}</div>
+                    ) : null}
+                  </td>
                   <td className="px-4 py-3">{statusLabel[row.status] ?? row.status}</td>
                   <td className="px-4 py-3">
                     <div className="flex flex-wrap gap-2">
